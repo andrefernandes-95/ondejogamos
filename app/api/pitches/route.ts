@@ -59,17 +59,18 @@ export async function POST(request: Request) {
 
   const { name, area, municipality, maps_url, image } = validation.data;
 
-  const extension = image.name.split(".").pop() || "bin";
-  const key = `pitches/${crypto.randomUUID()}.${extension}`;
-
   const bucket = process.env.S3_BUCKET;
   const publicBucketUrl = process.env.PUBLIC_BUCKET_URL;
-  if (!bucket || !publicBucketUrl) {
+  let key: string | undefined;
+  let imageUrl = "";
+  if (image && (!bucket || !publicBucketUrl)) {
     console.error(`Configuração S3 incompleta`);
     return apiError("STORAGE_NOT_CONFIGURED", 503);
   }
 
-  try {
+  if (image) try {
+    const extension = image.name.split(".").pop() || "bin";
+    key = `pitches/${crypto.randomUUID()}.${extension}`;
     await s3.send(
       new PutObjectCommand({
         Bucket: bucket,
@@ -78,13 +79,12 @@ export async function POST(request: Request) {
         ContentType: image.type,
       }),
     );
+    imageUrl = `${publicBucketUrl}/${key}`;
   } catch (error) {
     console.error(`Falha no upload da imagem`, error);
 
     return apiError("IMAGE_UPLOAD_FAILED", 502);
   }
-
-  const imageUrl = `${process.env.PUBLIC_BUCKET_URL}/${key}`;
 
   const pitch: SavePitchInput = {
     name,
@@ -100,7 +100,7 @@ export async function POST(request: Request) {
   try {
     result = await savePitch(pitch);
   } catch (error) {
-    try {
+    if (key) try {
       await s3.send(
         new DeleteObjectCommand({
           Bucket: bucket,

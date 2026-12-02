@@ -1,5 +1,6 @@
 "use client";
 import PitchList from "@/app/components/pitch-list/pitch-list";
+import CreatePitchButton from "@/app/components/create-pitch-button/create-pitch-button";
 import PageContainer from "@/app/components/page-container/page-container";
 import PageTitle from "@/app/components/page-title/page-title";
 import { PitchFull } from "@/app/services/pitches";
@@ -14,6 +15,7 @@ export default function PitchesPage() {
   const [data, setData] = useState<PitchFull[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [isCreatingPitch, setIsCreatingPitch] = useState(false);
 
   const fetchData = useCallback(async () => {
     try {
@@ -44,6 +46,7 @@ export default function PitchesPage() {
     <PageContainer>
       <Stack spacing={2}>
         <PageTitle title={t("pitch_list")} />
+        <div><CreatePitchButton selectedArea="" allowAreaSelection isCreatingPitch={isCreatingPitch} setIsCreatingPitch={setIsCreatingPitch} /></div>
         {error ? <Alert severity="error">{error}</Alert> : <PitchList data={data} loading={loading} />}
       </Stack>
     </PageContainer>

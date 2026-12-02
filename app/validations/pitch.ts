@@ -38,17 +38,13 @@ const basePitchSchema = z.object({
   image: pitchImageSchema.optional(),
 });
 
-const createPitchSchema = basePitchSchema.extend({
-  image: pitchImageSchema,
-});
-
 export const safeParseFormData = (formData: FormData) =>
-  createPitchSchema.safeParse({
+  basePitchSchema.safeParse({
     name: formData.get("name"),
     area: formData.get("area"),
     municipality: formData.get("municipality"),
     maps_url: formData.get("maps_url") ?? "",
-    image: formData.get("image"),
+    image: formData.get("image") ?? undefined,
   });
 
 export const safeUpdateParseFormData = (formData: FormData) =>

@@ -350,6 +350,7 @@
       "invalid_maps_url": "Invalid map URL",
       "maximum_file_size": "Maximum {size} MB",
       "description": "Add a new pitch to {area}",
+      "description_choose_area": "Choose a district and add a new pitch.",
       "choose_a_photo": "Choose a photo",
       "empty_file": "Empty file",
       "use_jpeg_or_png": "Use JPEG or PNG",

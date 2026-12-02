@@ -350,6 +350,7 @@
       "invalid_maps_url": "URL do mapa inválido",
       "maximum_file_size": "Máximo de {size} MB",
       "description": "Adiciona um novo campo a {area}",
+      "description_choose_area": "Escolhe o distrito e adiciona um novo campo.",
       "choose_a_photo": "Escolhe uma fotografia",
       "empty_file": "Ficheiro vazio",
       "use_jpeg_or_png": "Usa JPEG ou PNG",

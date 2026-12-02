@@ -13,11 +13,12 @@ function pitchForm(image?: File | string) {
   return form;
 }
 
-test("creation requires a valid image", () => {
-  assert.equal(safeParseFormData(pitchForm()).success, false);
+test("creation accepts an optional valid image", () => {
+  assert.equal(safeParseFormData(pitchForm()).success, true);
   assert.equal(safeParseFormData(pitchForm(new File(["ok"], "pitch.png", {
     type: "image/png",
   }))).success, true);
+  assert.equal(safeParseFormData(pitchForm("not a file")).success, false);
 });
 
 test("editing can retain the current image without uploading another", () => {

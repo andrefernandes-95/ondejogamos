@@ -17,6 +17,7 @@ export default function CreatePitchButton({
   existingPitch,
   onUpdatePitch,
   showTrigger = true,
+  allowAreaSelection = false,
 }: {
   selectedArea: string;
   isCreatingPitch: boolean;
@@ -24,6 +25,7 @@ export default function CreatePitchButton({
   existingPitch?: PitchFull;
   onUpdatePitch?: () => void;
   showTrigger?: boolean;
+  allowAreaSelection?: boolean;
 }) {
   const tApp = useTranslations();
 
@@ -37,20 +39,21 @@ export default function CreatePitchButton({
             selectedArea={selectedArea}
             existingPitch={existingPitch}
             onUpdatePitch={onUpdatePitch}
+            allowAreaSelection={allowAreaSelection}
           />
         </RequireAuthModal>
       )}
 
       {showTrigger && <Tooltip
         title={
-          selectedArea?.length
+          selectedArea?.length || allowAreaSelection
             ? ""
             : tApp("App.CreatePitchButton.select_an_area_first")
         }
       >
         <span style={{ display: "inline-flex", flexShrink: 0 }}>
           <Button
-            disabled={!selectedArea}
+            disabled={!selectedArea && !allowAreaSelection}
             sx={{ flexShrink: 0, gap: 1 }}
             onClick={() => setIsCreatingPitch(true)}
           >

@@ -20,12 +20,17 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
+  FormControl,
+  FormHelperText,
+  InputLabel,
+  MenuItem,
+  Select,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
 import { useEffect, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import z from "zod";
 import { useTranslations } from "next-intl";
 
@@ -35,6 +40,7 @@ interface Props {
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   existingPitch?: Pitch;
   onUpdatePitch?: () => void;
+  allowAreaSelection?: boolean;
 }
 
 const formId = "create-pitch-form";
@@ -100,17 +106,20 @@ export default function CreatePitchModal({
   setOpen,
   selectedArea,
   existingPitch,
+  allowAreaSelection = false,
 }: Props) {
   const tApp = useTranslations();
   const tErrors = useTranslations("ApiErrors");
   const [municipalitiesForArea, setMunicipalitiesForArea] = useState<string[]>(
     [],
   );
+  const [areas, setAreas] = useState<string[]>([]);
 
   const {
     control,
     handleSubmit,
     setError,
+    setValue,
     reset,
     formState: { isSubmitting, errors },
   } = useForm<FormValues>({
@@ -135,12 +144,33 @@ export default function CreatePitchModal({
       image_url: existingPitch ? existingPitch.image_url : "",
     },
   });
+  const area = useWatch({ control, name: "area" });
 
   useEffect(() => {
+    if (!allowAreaSelection) return;
+    const loadAreas = async () => {
+      try {
+        const response = await fetch("/api/areas");
+        if (!response.ok) throw new Error();
+        setAreas(await response.json());
+      } catch {
+        setError("root.server", { message: tErrors("LOCATION_READ_FAILED") });
+      }
+    };
+    void loadAreas();
+  }, [allowAreaSelection, setError, tErrors]);
+
+  useEffect(() => {
+    const controller = new AbortController();
     const fetchMunicipalitiesForArea = async () => {
+      if (!area) {
+        setMunicipalitiesForArea([]);
+        return;
+      }
       try {
         const response = await fetch(
-          `/api/municipalities?area=${encodeURIComponent(selectedArea)}`,
+          `/api/municipalities?area=${encodeURIComponent(area)}`,
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -152,13 +182,15 @@ export default function CreatePitchModal({
         const municipalities = await response.json();
         setMunicipalitiesForArea(municipalities);
       } catch {
+        if (controller.signal.aborted) return;
         setError("root.server", { message: tErrors("INTERNAL_ERROR") });
       }
     };
     fetchMunicipalitiesForArea();
+    return () => controller.abort();
   }, [
     // Run every time the area changes
-    selectedArea,
+    area,
     tApp,
     tErrors,
     setError,
@@ -171,7 +203,6 @@ export default function CreatePitchModal({
   const submit = async (values: FormValues) => {
     const body = new FormData();
 
-    console.log("existingPitch:", existingPitch);
     if (existingPitch) {
       body.append("id", existingPitch.id.toString());
     }
@@ -227,7 +258,7 @@ export default function CreatePitchModal({
 
       <DialogContent>
         <DialogContentText>
-          {tApp("App.CreatePitchModal.description", { area: selectedArea })}
+          {allowAreaSelection ? tApp("App.CreatePitchModal.description_choose_area") : tApp("App.CreatePitchModal.description", { area: selectedArea })}
         </DialogContentText>
 
         <Box
@@ -238,6 +269,16 @@ export default function CreatePitchModal({
         >
           {serverError && <Alert severity="error">{serverError}</Alert>}
           <Stack spacing={2} sx={{ py: 2 }}>
+            {allowAreaSelection && <Controller name="area" control={control} render={({ field, fieldState }) => (
+              <FormControl fullWidth error={!!fieldState.error}>
+                <InputLabel id="pitch-area-label">{tApp("App.Agenda.district")}</InputLabel>
+                <Select {...field} labelId="pitch-area-label" label={tApp("App.Agenda.district")}
+                  onChange={(event) => { field.onChange(event); setValue("municipality", ""); }}>
+                  {areas.map((item) => <MenuItem key={item} value={item}>{item}</MenuItem>)}
+                </Select>
+                {fieldState.error && <FormHelperText>{fieldState.error.message}</FormHelperText>}
+              </FormControl>
+            )} />}
             <Controller
               name="name"
               control={control}
