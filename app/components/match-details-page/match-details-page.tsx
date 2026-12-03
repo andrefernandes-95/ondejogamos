@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import ConfirmMatchPlayed from "./confirm-match-played";
 import MatchDescription from "./match-description";
+import MatchComments from "./match-comments";
 import MatchDetailsInfo from "./match-details-info";
 import RepeatMatchButton from "./repeat-match-button";
 
@@ -84,6 +85,7 @@ export default function MatchDetailsPage({ match, children }: { match: FullMatch
           </Stack>
         </Card>
         {children}
+        <MatchComments matchId={match.id} isOrganizer={Boolean(match.is_creator)} cancelled={cancelled} />
       </Stack>
     </PageContainer>
   );

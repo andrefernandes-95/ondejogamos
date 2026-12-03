@@ -13,6 +13,9 @@
     "missingPlayers": "{count} players needed"
   },
   "ApiErrors": {
+    "INVALID_COMMENT_DATA": "Write a comment of up to 1000 characters.",
+    "COMMENT_READ_FAILED": "Could not load comments. Please try again.",
+    "COMMENT_WRITE_FAILED": "Could not save your change. Please try again.",
     "INVALID_PLAYER_NAME": "Enter a card name with up to 100 characters.",
     "INVALID_PLAYER_PORTRAIT": "Choose a valid JPEG, PNG or WebP image up to 5 MB.",
     "AUTHENTICATION_REQUIRED": "Sign in to continue.",
@@ -53,6 +56,23 @@
     "INTERNAL_ERROR": "Something went wrong. Try again."
   },
   "App": {
+    "MatchComments": {
+      "title": "Comments",
+      "public_notice": "Comments and your name are public. Avoid sharing personal information.",
+      "cancelled": "This game was cancelled. New comments are closed.",
+      "loading": "Loading comments…",
+      "label": "Write a comment",
+      "characters": "{count}/1000 characters",
+      "sending": "Sending…",
+      "send": "Post comment",
+      "sign_in": "Sign in to comment",
+      "retry": "Try again",
+      "empty": "No comments yet. Ask a question or discuss game details.",
+      "delete": "Remove",
+      "delete_by": "Remove comment by {name}",
+      "confirm_delete": "Remove this comment? This cannot be undone.",
+      "more": "See earlier comments"
+    },
     "PlayerCard": {
       "founder_hint": "Founder is available to players who joined Onde Jogamos by 31 December 2026.",
       "player_details": "Player details",

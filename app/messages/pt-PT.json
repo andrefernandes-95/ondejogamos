@@ -13,6 +13,9 @@
     "missingPlayers": "Faltam {count} jogadores"
   },
   "ApiErrors": {
+    "INVALID_COMMENT_DATA": "Escreve um comentário com até 1000 caracteres.",
+    "COMMENT_READ_FAILED": "Não foi possível carregar os comentários. Tenta novamente.",
+    "COMMENT_WRITE_FAILED": "Não foi possível guardar a alteração. Tenta novamente.",
     "INVALID_PLAYER_NAME": "Indica um nome para a carta com até 100 caracteres.",
     "INVALID_PLAYER_PORTRAIT": "Escolhe uma imagem JPEG, PNG ou WebP válida até 5 MB.",
     "AUTHENTICATION_REQUIRED": "Inicia sessão para continuar.",
@@ -53,6 +56,23 @@
     "INTERNAL_ERROR": "Ocorreu um erro. Tenta novamente."
   },
   "App": {
+    "MatchComments": {
+      "title": "Comentários",
+      "public_notice": "Os comentários e o teu nome são públicos. Evita partilhar dados pessoais.",
+      "cancelled": "Este jogo foi cancelado. Já não é possível adicionar comentários.",
+      "loading": "A carregar comentários…",
+      "label": "Escreve um comentário",
+      "characters": "{count}/1000 caracteres",
+      "sending": "A enviar…",
+      "send": "Publicar comentário",
+      "sign_in": "Inicia sessão para comentar",
+      "retry": "Tentar novamente",
+      "empty": "Ainda não há comentários. Faz uma pergunta ou combina os detalhes do jogo.",
+      "delete": "Remover",
+      "delete_by": "Remover comentário de {name}",
+      "confirm_delete": "Remover este comentário? Esta ação não pode ser desfeita.",
+      "more": "Ver comentários anteriores"
+    },
     "PlayerCard": {
       "founder_hint": "O estilo Fundador é para quem se juntou ao Onde Jogamos até 31 de dezembro de 2026.",
       "player_details": "Dados do jogador",
